@@ -18,7 +18,7 @@
 
 预计于 **2027 年 12 月毕业**，现寻求 **AI Agent、Agentic RAG、知识图谱与大模型应用**方向的实习或全职机会。
 
-📮 **联系邮箱：** [wenjie.zhang@stu.jiangnan.edu.cn](mailto:wenjie.zhang@stu.jiangnan.edu.cn)
+📮 **联系邮箱：** [wenjie.zhang@stu.jiangnan.edu.cn](mailto:wenjie.zhang@stu.jiangnan.edu.cn) 、[xerrors@163.com](mailto:xerrors@163.com) 
 
 <p align="center">
   <a href="https://github.com/xerrors/Yuxi/stargazers"><img src="https://img.shields.io/github/stars/xerrors/Yuxi?style=flat-square&logo=github&label=Stars" alt="Yuxi Stars" /></a>
