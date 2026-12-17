@@ -7,7 +7,7 @@ import argparse
 import html
 import json
 import subprocess
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 
@@ -48,7 +48,7 @@ LEVEL_INDEX = {
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--user", default="xerrors")
-    parser.add_argument("--years", nargs="+", type=int, default=[2025, 2026])
+    parser.add_argument("--years", nargs="+", type=int, help="Years to render (default: previous and current UTC year)")
     parser.add_argument(
         "--output-dir",
         type=Path,
@@ -57,8 +57,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def fetch_calendars(user: str, years: list[int]) -> dict[int, dict]:
-    today = date.today()
+def fetch_calendars(user: str, years: list[int], today: date) -> dict[int, dict]:
     fields = []
     included_years = [year for year in years if year <= today.year]
     for year in included_years:
@@ -186,9 +185,10 @@ def svg_for_theme(
 
 def main() -> None:
     args = parse_args()
-    calendars = fetch_calendars(args.user, args.years)
+    generated_on = datetime.now(timezone.utc).date()
+    years = args.years or [generated_on.year - 1, generated_on.year]
+    calendars = fetch_calendars(args.user, years, generated_on)
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    generated_on = date.today()
     for theme in PALETTES:
         output = args.output_dir / f"contributions-{theme}.svg"
         output.write_text(
